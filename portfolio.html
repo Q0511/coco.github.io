@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091525">
+  <title>作品集｜秦国正 Coco</title>
+  <meta name="description" content="秦国正 Coco 的作品卡包。选一个标签，撕开卡包阅读案例、浏览展板或播放短片。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/chrome.css">
+  <link rel="stylesheet" href="css/works.css">
+  <link rel="stylesheet" href="css/coast.css">
+  <link rel="stylesheet" href="css/pixel-coast.css">
+  <link rel="stylesheet" href="css/coast-refresh.css">
+  <link rel="stylesheet" href="css/portfolio-views.css">
+</head>
+<body class="portfolio-page" data-design="exhibit" data-portfolio-view="gallery">
+  <a class="skip" href="#portfolio-projects">跳到作品列表</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <header class="nav" id="nav">
+    <a class="logo" href="index.html" aria-label="Coco 首页"><span id="nav-logo"></span>Coco</a>
+    <nav aria-label="主导航">
+      <ul id="nav-list">
+        <li><a href="index.html#tags">标签</a></li>
+        <li><a href="index.html#journey">经历</a></li>
+        <li><a href="index.html#resume">简历</a></li>
+        <li><a href="portfolio.html" class="active" aria-current="page">作品集</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-cta" href="index.html#contact">联系我 ↗</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list">菜单</button>
+    </div>
+  </header>
+  <main id="portfolio">
+    <section class="gallery-lead" aria-labelledby="gallery-lead-title">
+      <img class="gallery-lead-art" src="assets/img/portfolio-shore.webp" alt="" width="1200" height="800" fetchpriority="high">
+      <div class="wrap gallery-lead-inner">
+        <div class="gallery-lead-copy">
+          <p class="gallery-lead-name">秦国正 <span>/ Coco</span></p>
+          <h1 id="gallery-lead-title">从现场需求<br><em>到可交付的作品</em></h1>
+          <p class="gallery-lead-description">从运营现场的展板、流程和研究，到日常使用的任务工具和影像实验</p>
+          <div class="gallery-lead-actions">
+            <a class="btn is-down" href="#portfolio-projects">浏览作品卡包</a>
+            <a class="gallery-lead-resume" href="index.html#resume">查看简历 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="portfolio-hero" aria-labelledby="portfolio-title" hidden>
+      <img class="portfolio-hero-art" src="assets/img/portfolio-cover-pixel.webp" alt="" width="320" height="213">
+      <div class="wrap portfolio-hero-inner">
+        <div class="portfolio-hero-copy">
+          <p class="portfolio-identity">秦国正 <span>/ Coco</span></p>
+          <h1 id="portfolio-title">沿着作品，<br><em>认识 Coco</em></h1>
+          <p class="portfolio-profile">商业运营部 · 杭州电子科技大学 · 工商管理</p>
+          <p class="portfolio-intro">先从四个标签认识我，再看我做过的展板、研究和 AI 工作流</p>
+          <div class="portfolio-actions">
+            <a class="btn is-lime is-down" href="#portfolio-projects">逛作品展</a>
+            <a class="btn" href="index.html#resume">看简历</a>
+          </div>
+        </div>
+      </div>
+      <button class="portfolio-ripple" id="portfolio-ripple" type="button">点椰子，激起水纹</button>
+    </section>
+    <section class="portfolio-content" id="portfolio-projects" aria-labelledby="portfolio-works-title">
+      <div class="wrap">
+        <a class="portfolio-back" href="index.html">← 返回首页</a>
+        <h2 id="portfolio-works-title">作品卡包</h2>
+        <nav id="portfolio-filters" aria-label="作品分类"></nav>
+        <p id="portfolio-description" hidden></p>
+        <div class="portfolio-pack-guide">
+          <p>点两侧卡包或横滑换包，拖顶部封条或点中间拆包。</p>
+          <p><strong>制作难度</strong> <span>R 单主题</span> <span>RR 多步骤</span> <span>S 综合交付</span></p>
+          <button class="work-pack-sound" id="work-pack-sound" type="button" aria-label="拆包音效" aria-pressed="true" hidden>音效开</button>
+        </div>
+        <div id="works" data-layout="a">
+          <div class="works">
+            <button type="button" class="work-pack-arrow" data-pack-step="-1" aria-label="上一包" aria-controls="portfolio-list" hidden>‹</button>
+            <ul class="work-list" id="portfolio-list" aria-label="作品案例"></ul>
+            <button type="button" class="work-pack-arrow" data-pack-step="1" aria-label="下一包" aria-controls="portfolio-list" hidden>›</button>
+            <p id="work-pack-position" class="work-pack-position" aria-live="polite" hidden></p>
+            <section class="preview" id="portfolio-preview" aria-labelledby="pv-title">
+              <div class="preview-bar">
+                <span>作品预览</span>
+                <div class="preview-controls">
+                  <button type="button" data-preview-step="-1" aria-label="上一件作品">←</button>
+                  <span id="pv-no" aria-hidden="true"></span>
+                  <button type="button" data-preview-step="1" aria-label="下一件作品">→</button>
+                </div>
+              </div>
+              <div class="preview-tide" id="pv-tide" aria-hidden="true"></div>
+              <div class="preview-caption">
+                <div>
+                  <h2 id="pv-title" aria-live="polite"></h2>
+                  <p id="pv-description"></p>
+                </div>
+                <a id="pv-link" href="#case-banners" aria-haspopup="dialog">阅读完整案例 <span aria-hidden="true">↗</span></a>
+              </div>
+              <div id="pv-stage"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 COCO · 部分内容由 AI 协作完成</span>
+    <span class="mid" id="foot-logo"></span>
+    <a href="index.html">返回首页 ↗</a>
+  </footer>
+  <button class="back-top" id="back-top" type="button" aria-label="回到顶部">↑</button>
+  <dialog class="case" id="case" aria-labelledby="case-title"></dialog>
+  <script src="js/profile.js"></script>
+  <script src="js/works.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

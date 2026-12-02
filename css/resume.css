@@ -1,0 +1,83 @@
+/* ===== 简历（奶油纸）/ 联系 / 打印 ===== */
+.resume-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: clamp(28px, 5vw, 84px); align-items: start; }
+.resume-left { position: sticky; top: 110px; }
+.resume-left h2 { font: 500 clamp(38px, 5.4vw, 84px)/1.05 var(--zh); letter-spacing: -.045em; margin-bottom: 22px; }
+.resume-left p { max-width: 24em; margin-bottom: 28px; color: var(--mute); }
+.resume-left .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.paper-note { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); font: 500 11.5px/1.8 var(--mono); letter-spacing: .06em; color: var(--dim); }
+
+.cv { position: relative; padding: clamp(26px, 3.6vw, 56px); padding-bottom: calc(clamp(26px, 3.6vw, 56px) + 54px); border-radius: 6px; background: var(--cream); color: #17140F; box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .04); transform: rotate(-.5deg); transition: transform .6s var(--ease); }
+.cv:hover { transform: none; }
+.cv::before { content: ""; position: absolute; top: 0; left: 50%; width: 120px; height: 10px; margin-left: -60px; border-radius: 0 0 8px 8px; background: #B9B09B; }
+.cv-stamp { position: absolute; right: clamp(18px, 3vw, 40px); bottom: 14px; width: 74px; height: 74px; color: var(--husk); opacity: .72; transform: rotate(-12deg); transition: transform .6s var(--ease), opacity .3s; }
+.cv:hover .cv-stamp { transform: rotate(0deg) scale(1.06); opacity: .9; }
+.cv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; padding-bottom: 22px; border-bottom: 2px solid #17140F; }
+.cv-head h3 { font: 600 clamp(42px, 5.4vw, 76px)/1.1 var(--zh); letter-spacing: -.04em; }
+.cv-head h3 small { display: block; margin-top: 12px; font: 600 15px/1.4 var(--zh); font-style: normal; letter-spacing: 0; color: #5a5242; }
+.cv-contact { font-size: 13.5px; line-height: 1.8; text-align: right; color: #3a3427; }
+.cv-contact a { text-decoration: none; border-bottom: 1.5px solid var(--husk); }
+.cv-sec { display: grid; grid-template-columns: 112px 1fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid rgba(23, 20, 15, .16); }
+.cv-sec:last-child { border-bottom: 0; padding-bottom: 0; }
+.cv-sec > h4 { font: 500 11px/1.7 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--husk); }
+.cv-sec > h4 span { display: block; font: 600 12.5px/1.5 var(--zh); letter-spacing: 0; color: #7a705c; text-transform: none; }
+.cv-item + .cv-item { margin-top: 16px; }
+.cv-item .t { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 700; font-size: 16.5px; }
+.cv-item .t em { font: 500 12px/1.8 var(--mono); font-style: normal; letter-spacing: .06em; color: #7a705c; }
+.cv-item ul { margin-top: 6px; }
+.cv-item li { position: relative; padding-left: 16px; font-size: 14.5px; line-height: 1.75; color: #2b261b; }
+.cv-item li::before { content: ""; position: absolute; left: 0; top: .78em; width: 7px; height: 7px; border-radius: 50%; background: var(--husk); }
+.cv-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.cv-tags span { padding: 5px 12px; border: 1px solid rgba(23, 20, 15, .3); border-radius: 99px; font-size: 12.5px; font-weight: 600; }
+.cv .todo { color: #7a705c; border-color: #a49a82; }
+
+/* —— 联系 —— */
+.contact { position: relative; overflow: hidden; padding: clamp(100px, 13vw, 200px) var(--pad) clamp(40px, 5vw, 70px); text-align: center; }
+.contact::before { content: ""; position: absolute; left: 50%; top: 42%; width: 90vmin; height: 90vmin; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(201, 255, 63, .11), transparent 72%); }
+.contact > * { position: relative; }
+.contact .eyebrow { justify-content: center; }
+.contact h2 { font: italic 400 clamp(64px, 14vw, 230px)/.9 var(--serif); letter-spacing: -.02em; }
+.contact h2 span { color: var(--lime); text-shadow: 0 0 60px rgba(201, 255, 63, .3); }
+.contact-zh { margin: clamp(18px, 2.4vw, 32px) auto 0; max-width: 24em; font: 500 clamp(18px, 2vw, 28px)/1.5 var(--zh); color: var(--mute); }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; max-width: 1100px; margin: clamp(40px, 5vw, 72px) auto 0; text-align: left; }
+.contact-card { display: flex; flex-direction: column; justify-content: space-between; gap: 34px; min-height: 160px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 20px; background: rgba(18, 21, 19, .7); text-decoration: none; transition: border-color .3s, transform .4s var(--ease), background .3s; }
+a.contact-card:hover, button.contact-card:hover { border-color: var(--lime); transform: translateY(-5px); background: rgba(201, 255, 63, .06); }
+.contact-card .mono { color: var(--dim); }
+.contact-card strong { font: 600 clamp(17px, 1.7vw, 22px)/1.35 var(--zh); word-break: break-all; }
+.contact-card.is-empty { border-style: dashed; cursor: default; }
+.contact-card.is-empty strong { font-weight: 500; font-size: 15px; color: var(--dim); }
+.contact-card .copy-hint { color: var(--lime); }
+
+@media (max-width: 960px) {
+  .resume-grid { grid-template-columns: 1fr; }
+  .resume-left { position: static; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-card { min-height: 0; gap: 14px; }
+  .cv { transform: none; }
+}
+@media (max-width: 600px) {
+  .cv-sec { grid-template-columns: 1fr; gap: 8px; }
+  .cv-contact { text-align: left; }
+  .cv-stamp { display: none; }
+}
+
+/* —— 打印：仅输出奶油纸简历，一页 A4，白底墨字 —— */
+@media print {
+  @page { size: A4; margin: 14mm 14mm 12mm; }
+  html, body { background: #fff !important; color: #000; }
+  html.lock { overflow: visible; }
+  body > :not(main) { display: none !important; }
+  body::after, .boot, .progress, .cursor, .rail, .nav, .back-top, .toast, footer, .marquee { display: none !important; }
+  main > *:not(#resume) { display: none !important; }
+  #resume { padding: 0 !important; border: 0; background: #fff !important; }
+  .resume-left, .cv::before, .cv-stamp { display: none !important; }
+  .resume-grid { display: block; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .cv { padding: 0; border-radius: 0; box-shadow: none; transform: none; background: #fff; }
+  .cv-head h3 { font-size: 46px; }
+  .cv-sec { padding: 13px 0; grid-template-columns: 96px 1fr; }
+  .cv-item li { font-size: 14px; line-height: 1.65; }
+  .cv-item .t { font-size: 14px; }
+  .cv-item + .cv-item { margin-top: 9px; }
+  .cv .todo { border-color: #888; color: #555; opacity: 1; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
