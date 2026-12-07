@@ -4,7 +4,6 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var BANNER_TITLES = ['合作伙伴', '五大中心', '岗位培养', 'FDE 微专业', '开源贡献', '实践成果'];
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function has(v) { return v && String(v).trim(); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -24,7 +23,7 @@
 
   var TAG_COPY = {
     content: '把复杂的资料变成读者看得懂的表达：物料、教程、通知、SOP 文档。',
-    campaign: '参与高校 AI 实训营的开营、授课、作品到结项全流程，并把做法写成 SOP。',
+    campaign: '协助推进项目、整理对外材料，也参与改进团队的协作指引。',
     insight: '做用户画像、赛事和岗位调研，从数据里找出值得改变决策的发现。',
     ai: '用 AI 生图、写教程、搭 Skill，把重复的活变成可复用的流程。',
     tools: '从日常需求出发，做可以在聊天里操作的任务工具。',
@@ -412,13 +411,12 @@
   }
 
   function portfolioArt(work, compact) {
+    if (work.poster) return portfolioPoster(work, compact);
     if (work.video) {
       return compact ? '<img class="pv-poster" src="assets/img/work-' + work.video +
         '.webp" alt="' + esc(work.posterAlt) + '" width="768" height="432">' : portfolioVideo(work);
     }
-    if (work.gallery) return '<div class="pv-banners">' + [0, 2, 4].map(function (index) {
-      return '<img src="assets/img/' + work.gallery[index] + '.webp" alt="' + esc(BANNER_TITLES[index]) + '展板">';
-    }).join('') + '</div>';
+    if (work.panels) return portfolioPanels(work.panels.filter(function (_, index) { return index % 2 === 0; }));
     var chart = work.blocks.find(function (block) { return block.chart; });
     if (chart) return '<div class="pv-chart">' + chart.chart.map(function (row) {
       return '<div><span>' + esc(row[0]) + '</span><b>' + row[1] + '%</b><i style="--value:' + row[1] +
@@ -431,6 +429,17 @@
     return '<div class="pv-steps">' + entries.map(function (row) {
       return '<div><span>' + esc(row[0]) + '</span><b>' + esc(row[1]) + '</b></div>';
     }).join('') + '</div>';
+  }
+
+  function portfolioPoster(work, compact) {
+    return '<img class="' + (compact ? 'pv-poster' : 'case-project-poster') +
+      '" src="assets/img/' + esc(work.poster) + '" alt="' + esc(work.posterAlt) + '" width="941" height="1672" loading="lazy">';
+  }
+
+  function portfolioPanels(labels) {
+    return '<ul class="sanitized-panels">' + labels.map(function (label) {
+      return '<li><b>' + esc(label) + '</b><span aria-hidden="true"></span></li>';
+    }).join('') + '</ul>';
   }
 
   function portfolioVideo(work) {
@@ -467,30 +476,27 @@
       return '<div class="cv-item"><div class="t"><span>' + esc(e.school) + ' · ' + esc(e.major) + (e.degree ? ' · ' + esc(e.degree) : '') + '</span><em>' + esc(e.period) + '</em></div>' + (e.note ? '<ul><li>' + esc(e.note) + '</li></ul>' : '') + '</div>';
     }).join('') : '<span class="todo">教育背景待补充</span>';
     var bullets = [
-      '参与安泰 AI+X、苏州大学等高校实训营运营，准备学习材料、作业通知与提交入口，并在学员端核验。',
-      '用飞书多维表格整理 25 条教师培训课程与素材关联，参与开源人才培养资料整理，交付 6 张系列易拉宝及可编辑 SVG。',
-      '参与五类用户画像规则的制定与修订，清洗 126 份问卷并归类 125 份，从 8 个视角形成报告与建议。',
-      '整理覆盖 9 个运营阶段的运营与助教 SOP，搭建涵盖 6 个项目阶段的高校运营 Skill。',
-      '借助 AI 核验 188 份云端归档、整理 346 份本地文档，并为 123 项原位资料建立交接索引。'
+      '协助教育项目运营与内容交付，参与学习材料整理、学员沟通和展示内容制作。',
+      '参与用户研究与项目复盘，协助归纳需求、改进运营指引和整理交接资料。'
     ];
     var skills = ['市场调研与竞品分析', '商业计划书', '活动与社群运营', 'AI 内容制作与工作流', '飞书文档与多维表格'];
     function resumeEntry(title, period, points) {
       return '<div class="cv-item"><div class="t"><span>' + esc(title) + '</span><em>' + esc(period) +
         '</em></div><ul>' + points.map(function (point) { return '<li>' + esc(point) + '</li>'; }).join('') + '</ul></div>';
     }
-    var experience = resumeEntry('Datawhale · 高校 AI 实训营运营实习', '2026.07 — 2026.11', bullets) +
+    var experience = resumeEntry('教育项目运营实习', '2026.07 — 2026.11', bullets) +
       resumeEntry('猎聘 · 校园招聘支持实习', '2025.08 起', ['协助校园宣讲的现场协调与流程执行，通过校群和社群分发岗位信息及宣讲安排。']);
     var projects = resumeEntry('智叶精工 · 市场与商业化负责人', '2026.03 起', [
       '围绕涡轮叶片工艺智能设计，开展行业与竞品研究，撰写商业计划书，设计软件授权、定制开发与技术服务的收入模式，并规划试点与行业推广路径。'
-    ]) + resumeEntry('海南“审管法信”案例展示', '2026', ['参与演示材料整理与多轮修改，调整流程表达、重点和页面呈现。']) +
+    ]) + resumeEntry('海南省委「审管法信」案例项目', '2026', ['参与项目前期调研，梳理案例背景与实践做法，归纳支撑案例分析的理论基础，并参与最终案例文档的撰写与修订。']) +
       '<div class="cv-item"><ul><li>其他作品包括 AI 实操教程框架、开发者生态合作方案 v3 与 AI 编程赛事调研。</li></ul></div>';
     $('#cv').innerHTML = '<div class="cv-stamp">' + ART.stamp() + '</div>' +
-      '<div class="cv-head"><h3>' + name + '<small>' + roleTxt + ' · 内容 × 运营 × AI</small></h3><div class="cv-contact">' + contactHtml + '</div></div>' +
+      '<div class="cv-head"><h3>' + name + '<small>' + roleTxt + '</small></h3><div class="cv-contact">' + contactHtml + '</div></div>' +
       '<div class="cv-sec"><h4>Summary<span>简介</span></h4><div class="cv-item"><ul><li>意向为市场运营与 AI 产品运营。具备高校项目落地、用户研究与 AI 协作经验。</li></ul></div></div>' +
       '<div class="cv-sec"><h4>Education<span>教育背景</span></h4><div>' + edu + '</div></div>' +
       '<div class="cv-sec"><h4>Experience<span>实习经历</span></h4><div>' + experience + '</div></div>' +
       '<div class="cv-sec"><h4>Projects<span>项目经历</span></h4><div>' + projects + '</div></div>' +
-      '<div class="cv-sec"><h4>Campus<span>校园与荣誉</span></h4><div class="cv-item"><ul><li>就业创业联合会干事，参与十余场招聘会，协助干事培训和活动材料整理。担任工商管理专业班长，负责师生沟通与班级事务。</li><li>浙江省暑期实践评比一等奖、ERP 企业模拟竞赛校级二等奖，曾获优秀学生奖学金与校级优秀学生干部。</li></ul></div></div>' +
+      '<div class="cv-sec"><h4>Campus<span>校园与荣誉</span></h4><div class="cv-item"><ul><li>就业创业联合会会长，组织 10 余场大型招聘会，协调现场分工与活动执行。担任工商管理专业班长，负责师生沟通与班级事务。</li><li>浙江省经济管理案例大赛公共管理赛道省一等奖、浙江省暑期实践评比一等奖、ERP 企业模拟竞赛校级二等奖。曾获优秀学生奖学金与校级优秀学生干部。</li></ul></div></div>' +
       '<div class="cv-sec"><h4>Skills<span>技能</span></h4><div class="cv-tags">' + skills.map(function (s) { return '<span>' + s + '</span>'; }).join('') + '</div></div>';
   }
 
@@ -501,7 +507,9 @@
       var inner = '<span class="mono" ' + (copy ? 'data-copy-label' : '') + '>' + label + '</span><strong>' + esc(val) + '</strong>';
       return href ? '<a class="contact-card" href="' + href + '" data-cursor="OPEN">' + inner + '</a>' : '<button type="button" class="contact-card" data-copy="' + esc(val) + '" data-copy-ready="' + label + '" data-cursor="COPY">' + inner + '</button>';
     }
-    $('#contact-grid').innerHTML = card('EMAIL', P.email, has(P.email) ? 'mailto:' + esc(P.email) : '', false) + card('WECHAT', P.wechat, '', true) + card('PHONE · 拨打电话', P.phone, has(P.phone) ? 'tel:' + esc(P.phone) : '', false) + card('PHONE · 复制号码', P.phone, '', true);
+    $('#contact-grid').innerHTML = card('电话', P.phone, has(P.phone) ? 'tel:' + esc(P.phone) : '', false) ||
+      card('邮箱', P.email, has(P.email) ? 'mailto:' + esc(P.email) : '', false) ||
+      card('微信', P.wechat, '', true);
   }
 
   /* ---------- 详情弹层 ---------- */
@@ -541,18 +549,16 @@
     caseIds = ids;
     current = ids.indexOf(id);
     var tagChips = w.tags.map(function (t) { return '<span class="tg on">' + TAGS[t].zh + '</span>'; }).join('');
-    var gallery = w.gallery ? '<section class="case-sec case-gallery" id="case-gallery"><h3>六张设计稿</h3><div class="gallery">' + w.gallery.map(function (g, i) {
-      var label = BANNER_TITLES[i];
-      return '<a href="assets/img/' + g + '.webp" target="_blank" rel="noopener" aria-label="在新标签页查看' + esc(label) + '展板大图"><img src="assets/img/' + g + '.webp" alt="" loading="lazy"><span>' + esc(label) + ' <span aria-hidden="true">↗</span></span></a>';
-    }).join('') + '</div></section>' : '';
+    var gallery = w.panels ? '<section class="case-sec"><h3>展板版式示意</h3>' + portfolioPanels(w.panels) + '</section>' : '';
     dlg.innerHTML = '<div class="case-scroll"><button class="case-close" type="button" aria-label="关闭详情" data-close>×</button>' +
       '<div class="case-head"><p class="case-period">' + esc(w.period) + '</p><h2 id="case-title" tabindex="-1">' + esc(w.title) + '</h2><p class="sub">' + esc(w.takeaway || w.subtitle) + '</p>' +
       '<p class="case-rank">' + rankBadge(w) + '<span>制作难度 · ' + esc(rankLabels[w.rank]) + '</span></p>' +
       '<dl class="case-meta"><div><dt>我的工作</dt><dd>' + esc(w.role) + '</dd></div><div><dt>领域</dt><dd>' + tagChips + '</dd></div></dl>' +
-      (w.gallery ? '<button class="case-gallery-jump" type="button" data-gallery-jump>查看六张设计稿 ↓</button>' : '') + '</div>' +
+      '</div>' +
       '<div class="case-stats">' + w.stats.map(function (s) { return '<div><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>'; }).join('') + '</div>' +
       '<div class="case-body"><section class="case-sec"><h3>背景</h3><p>' + esc(w.summary) + '</p></section>' +
       (w.video ? '<section class="case-sec"><h3>影片</h3>' + portfolioVideo(w) + '</section>' : '') +
+      (w.poster ? '<section class="case-sec"><h3>栏目封面</h3>' + portfolioPoster(w, false) + '</section>' : '') +
       (w.previewSteps ? renderSkillPreview(w) : '') + w.blocks.map(block).join('') + gallery + '</div>' +
       '<p class="case-note"><b>说明：</b>' + esc(w.note) + '</p>' +
       (ids.length > 1 ? '<div class="case-nav"><button type="button" data-step="-1">← 上一个案例</button><span>' +
@@ -575,11 +581,6 @@
   });
   dlg?.addEventListener('click', function (e) {
     if (e.target === dlg || e.target.closest('[data-close]')) return closeCase();
-    if (e.target.closest('[data-gallery-jump]')) {
-      $('#case-gallery a', dlg).focus({ preventScroll: true });
-      $('#case-gallery', dlg).scrollIntoView({ block: 'start' });
-      return;
-    }
     var st = e.target.closest('[data-step]');
     if (st) {
       var n = (current + Number(st.dataset.step) + caseIds.length) % caseIds.length;

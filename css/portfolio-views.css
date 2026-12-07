@@ -433,6 +433,41 @@ body.portfolio-page #works[data-layout="gallery"] .work {
   mask-image: linear-gradient(to bottom, #000 0 85%, #0005 100%);
 }
 .gallery-work-art .pv-chart { gap: 4px; }
+[data-cover="stardew-series"] .gallery-work-art .pv-poster {
+  object-fit: contain;
+  object-position: top center;
+  mask-image: none;
+}
+.case-project-poster {
+  display: block;
+  width: min(100%, 296px);
+  height: auto;
+  margin-inline: auto;
+  border-radius: 5px;
+}
+.sanitized-panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(4px, 1.2vw, 12px);
+  padding: 0;
+  list-style: none;
+}
+.sanitized-panels li {
+  display: flex;
+  flex-direction: column;
+  min-height: 96px;
+  padding: 8px 5px;
+  border: 1px solid #a7cbb6;
+  background: linear-gradient(155deg, #f9fff3, #d3eadb);
+  color: #235647;
+  text-align: center;
+  font-size: clamp(11px, 1.3vw, 14px);
+}
+.sanitized-panels li span {
+  flex: 1;
+  margin-top: 8px;
+  background: repeating-linear-gradient(#5a977777 0 3px, transparent 3px 10px);
+}
 .gallery-work-art .pv-chart > div { gap: 1px 3px; color: var(--pack-ink); font-size: 11px; }
 .gallery-work-art .pv-chart b { color: var(--pack-ink); font-size: 11px; }
 .gallery-work-art .pv-chart i { height: 4px; background: linear-gradient(to right, var(--pack-ink) var(--value), var(--pack-shade) var(--value)); }
