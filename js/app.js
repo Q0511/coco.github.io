@@ -305,13 +305,24 @@
 
   function renderWorkPack(work) {
     var labels = work.tags.map(function (tag) { return TAGS[tag].zh; }).join(' · ');
+    var covers = {
+      banners: 'tag-card-ai.webp',
+      tutorials: 'tag-card-content.webp',
+      'task-workbench': 'coast-card-back.webp',
+      'fyagent-review': 'portfolio-cover-pixel.webp',
+      'knowledge-handoff': 'coast-tag-art.webp'
+    };
+    var coverImage = work.poster || (work.video ? 'work-' + work.video + '.webp' :
+      covers[work.id] || 'tag-card-' + (['content', 'campaign', 'insight', 'ai'].includes(work.tags[0]) ? work.tags[0] :
+        work.tags[0] === 'delivery' ? 'campaign' : 'ai') + '.webp');
     return '<li class="work"><a class="gallery-work" data-pack="' + work.id + '" data-cover="' + work.cover +
       '" href="#case-' + work.id + '" draggable="false">' +
       '<span class="work-pack-seal" aria-hidden="true"><span>撕开封条</span><span>⟷</span></span>' +
       '<span class="pack-insert" aria-hidden="true"><span>' + esc(work.title) + '</span></span>' +
-      '<div class="pack-wrapper"><div class="pack-heading"><p>' + esc(labels) + '</p>' + rankBadge(work) + '</div>' +
-      '<h3 class="pack-name">' + esc(work.title) + '</h3>' +
-      '<div class="gallery-work-art" aria-hidden="true">' + portfolioArt(work, true) + '</div>' +
+      '<div class="pack-wrapper"><img class="pack-cover-image" src="assets/img/' + esc(coverImage) + '" alt="" draggable="false">' +
+      '<div class="pack-heading"><p>' + esc(labels) + '</p>' + rankBadge(work) + '</div>' +
+      '<div class="pack-title-block"><h3 class="pack-name">' + esc(work.title) + '</h3>' +
+      '<span class="pack-signature" aria-hidden="true">COCO / PORTFOLIO</span></div>' +
       '<span class="pack-foil-glint" aria-hidden="true"></span></div></a></li>';
   }
 
