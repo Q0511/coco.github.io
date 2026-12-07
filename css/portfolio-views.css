@@ -432,6 +432,11 @@ body.portfolio-page #works[data-layout="gallery"] .work {
   object-fit: cover;
   mask-image: linear-gradient(to bottom, #000 0 85%, #0005 100%);
 }
+[data-cover="commute"] .gallery-work-art .pv-poster,
+[data-cover="civilizations"] .gallery-work-art .pv-poster {
+  object-fit: contain;
+  mask-image: none;
+}
 .gallery-work-art .pv-chart { gap: 4px; }
 [data-cover="stardew-series"] .gallery-work-art .pv-poster {
   object-fit: cover;
@@ -533,143 +538,6 @@ body.portfolio-page #works[data-layout="gallery"] .work {
   font-weight: 750;
 }
 .case-rank { display: flex; align-items: center; gap: 9px; margin-block: 16px 0; font-size: 13px; color: #385465; }
-.gallery-work {
-  --foil-shadow: color-mix(in srgb, var(--pack-ink) 65%, #102c3a);
-  filter: drop-shadow(0 2px 1px #172c3c45) drop-shadow(0 18px 17px #172c3c30);
-}
-.work-pack-seal {
-  min-height: 31px;
-  padding: 8px 14px 4px;
-  border-radius: 2px 2px 0 0;
-  border-bottom-color: #e8dcc480;
-  background: var(--foil-crimp), linear-gradient(100deg, var(--foil-shadow), var(--pack-ink) 25%, #e5e9d575 51%, var(--foil-shadow) 79%);
-  color: #fff7e5;
-  font-size: 11px;
-  font-weight: 500;
-}
-.work-pack-seal span:last-child { font-size: 16px; }
-.gallery-work .pack-wrapper {
-  display: flex;
-  isolation: isolate;
-  height: 425px;
-  min-height: 425px;
-  padding: 18px 20px 30px;
-  overflow: hidden;
-  border-radius: 0 0 3px 3px;
-  background: var(--pack-ink);
-  color: #fff9e9;
-  gap: 0;
-  box-shadow: inset 2px 0 #fff8, inset -3px 0 #122634aa;
-}
-.pack-cover-image {
-  position: absolute;
-  z-index: -3;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-}
-.gallery-work:is([data-cover="commute"], [data-cover="civilizations"]) .pack-wrapper {
-  background: linear-gradient(145deg, #172c46, #122535 65%, #31445a);
-}
-.gallery-work:is([data-cover="commute"], [data-cover="civilizations"]) .pack-cover-image {
-  inset: 82px 0 auto;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  background: #172335;
-  border-block: 1px solid #f2e4c25c;
-}
-.gallery-work[data-cover="commute"] .pack-wrapper {
-  background: linear-gradient(145deg, #432448, #231e39 65%, #61374e);
-}
-.gallery-work:is([data-cover="commute"], [data-cover="civilizations"]) .pack-title-block::before {
-  background: linear-gradient(180deg, transparent 55%, #102333a3 77%, #102333e6);
-}
-.gallery-work .pack-wrapper::after {
-  z-index: 4;
-  height: 14px;
-  border-radius: 0;
-  background: var(--foil-crimp), linear-gradient(100deg, var(--foil-shadow), var(--pack-ink) 25%, #e5e9d575 51%, var(--foil-shadow) 79%);
-}
-.pack-title-block {
-  margin-top: auto;
-  position: relative;
-  padding-top: 22px;
-}
-.pack-title-block::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -285px -21px -30px;
-  background: linear-gradient(180deg, #0a273a00 0 29%, #102936a1 56%, #0b2233ed 79%);
-  pointer-events: none;
-}
-.gallery-work .pack-heading { padding: 0; align-items: center; position: relative; z-index: 1; gap: 4px; }
-.gallery-work .pack-heading p {
-  color: #fff9e9;
-  font-size: 12px;
-  font-weight: 500;
-  text-shadow: 0 1px 6px #132d3b;
-  padding: 5px 7px;
-  background: #122c3d82;
-  border: 1px solid #f8edd235;
-}
-.gallery-work .pack-rank {
-  min-height: 30px;
-  min-width: 33px;
-  color: #f9e0a4;
-  border-color: #f1d5a4bd;
-  border-radius: 0;
-  background: #122c3de0;
-  box-shadow: inset 0 0 0 2px #122c3d, inset 0 0 0 3px #edd19a38;
-  font-family: var(--serif);
-  font-size: 19px;
-}
-.gallery-work .pack-name {
-  display: block;
-  color: #fff9ed;
-  padding: 0;
-  margin: 0;
-  font-size: clamp(22px, 2.3vw, 30px);
-  line-height: 1.15;
-  letter-spacing: -.035em;
-  text-wrap: balance;
-  text-shadow: 0 2px 14px #0a203c40;
-}
-.pack-signature {
-  display: block;
-  margin-top: 18px;
-  padding-top: 10px;
-  border-top: 1px solid #fff5;
-  font: 500 9px/1.4 var(--mono);
-  letter-spacing: .16em;
-  color: #e8e7da;
-}
-.gallery-work .pack-foil-glint {
-  z-index: 3;
-  opacity: .38;
-  mix-blend-mode: screen;
-  background:
-    linear-gradient(105deg, #ffffff40, transparent 4% 94%, #fff6 97%, #142c3b90),
-    linear-gradient(123deg, transparent 17%, #fff3 28%, transparent 38% 69%, #fff2 78%, transparent 87%),
-    radial-gradient(ellipse 100px 230px at var(--foil-x, 27%) calc(var(--foil-y, 44%) - 31px), #fff5, transparent 78%);
-}
-[data-cover="stardew-series"] .pack-cover-image { object-position: center top; }
-[data-cover="stardew-series"] .pack-title-block::before { background: linear-gradient(transparent 48%, #142b3bda 87%); }
-[data-cover="stardew-series"] .pack-title-block .pack-name {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-@media (max-width: 680px) {
-  .gallery-work .pack-wrapper { height: 377px; min-height: 377px; padding: 14px 16px 27px; }
-  .gallery-work .pack-name { font-size: 24px; }
-}
 .gallery-work.is-opening .work-pack-seal { animation: pack-tear .36s cubic-bezier(.28,.08,.5,1) forwards; }
 .gallery-work.is-opening .pack-wrapper::before { animation: pack-seam .2s .11s ease-out both; }
 .gallery-work.is-opening .pack-insert { animation: pack-lift .46s .16s cubic-bezier(.18,.82,.24,1) both; }
