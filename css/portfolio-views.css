@@ -282,7 +282,7 @@ body.portfolio-page #works[data-layout="gallery"] .work {
   display: flex;
   flex-direction: column;
   width: min(100%, 282px);
-  min-height: clamp(380px, 47vw, 457px);
+  height: clamp(380px, 47vw, 457px);
   margin-inline: auto;
   color: var(--pack-ink);
   text-decoration: none;
@@ -350,6 +350,7 @@ body.portfolio-page #works[data-layout="gallery"] .work {
   flex-direction: column;
   gap: 10px;
   min-width: 0;
+  min-height: 0;
   padding: clamp(13px, 1.55vw, 20px) clamp(11px, 1.45vw, 19px) 24px;
   border: 1px solid var(--foil-shadow);
   border-top: 0;
@@ -449,9 +450,9 @@ body.portfolio-page #works[data-layout="gallery"] .work {
 [data-cover="stardew-series"] .gallery-work-art {
   margin: 0;
   min-height: 0;
-  aspect-ratio: 941 / 1672;
+  height: 0;
   border-radius: 0;
-  flex: none;
+  flex: 1;
 }
 .case-project-poster {
   display: block;
