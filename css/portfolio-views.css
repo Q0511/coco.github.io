@@ -434,9 +434,19 @@ body.portfolio-page #works[data-layout="gallery"] .work {
 }
 .gallery-work-art .pv-chart { gap: 4px; }
 [data-cover="stardew-series"] .gallery-work-art .pv-poster {
-  object-fit: contain;
-  object-position: top center;
+  object-fit: cover;
+  object-position: center;
   mask-image: none;
+}
+[data-cover="stardew-series"] .pack-wrapper { padding: 0 0 20px; overflow: hidden; }
+[data-cover="stardew-series"] .pack-heading { padding: 12px 14px 0; }
+[data-cover="stardew-series"] .pack-name { display: none; }
+[data-cover="stardew-series"] .gallery-work-art {
+  margin: 0;
+  min-height: 0;
+  aspect-ratio: 941 / 1672;
+  border-radius: 0;
+  flex: none;
 }
 .case-project-poster {
   display: block;

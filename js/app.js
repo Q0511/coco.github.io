@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var P = window.COCO_PROFILE || {}, TAGS = window.COCO_TAGS, WORKS = window.COCO_WORKS, TL = window.COCO_TIMELINE, ART = window.COCO_ART;
+  var P = window.COCO_PROFILE || {}, TAGS = window.COCO_TAGS, WORKS = window.COCO_WORKS.filter(function (work) { return !work.hidden; }), TL = window.COCO_TIMELINE, ART = window.COCO_ART;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -484,12 +484,12 @@
       return '<div class="cv-item"><div class="t"><span>' + esc(title) + '</span><em>' + esc(period) +
         '</em></div><ul>' + points.map(function (point) { return '<li>' + esc(point) + '</li>'; }).join('') + '</ul></div>';
     }
-    var experience = resumeEntry('教育项目运营实习', '2026.07 — 2026.11', bullets) +
+    var experience = resumeEntry('Datawhale · 项目运营实习', '2026.07 — 2026.11', bullets) +
       resumeEntry('猎聘 · 校园招聘支持实习', '2025.08 起', ['协助校园宣讲的现场协调与流程执行，通过校群和社群分发岗位信息及宣讲安排。']);
     var projects = resumeEntry('智叶精工 · 市场与商业化负责人', '2026.03 起', [
       '围绕涡轮叶片工艺智能设计，开展行业与竞品研究，撰写商业计划书，设计软件授权、定制开发与技术服务的收入模式，并规划试点与行业推广路径。'
     ]) + resumeEntry('海南省委「审管法信」案例项目', '2026', ['参与项目前期调研，梳理案例背景与实践做法，归纳支撑案例分析的理论基础，并参与最终案例文档的撰写与修订。']) +
-      '<div class="cv-item"><ul><li>其他作品包括 AI 实操教程框架、开发者生态合作方案 v3 与 AI 编程赛事调研。</li></ul></div>';
+      '<div class="cv-item"><ul><li>其他作品包括 AI 实操教程框架、星露谷栏目策划与 AI 编程赛事调研。</li></ul></div>';
     $('#cv').innerHTML = '<div class="cv-stamp">' + ART.stamp() + '</div>' +
       '<div class="cv-head"><h3>' + name + '<small>' + roleTxt + '</small></h3><div class="cv-contact">' + contactHtml + '</div></div>' +
       '<div class="cv-sec"><h4>Summary<span>简介</span></h4><div class="cv-item"><ul><li>意向为市场运营与 AI 产品运营。具备高校项目落地、用户研究与 AI 协作经验。</li></ul></div></div>' +

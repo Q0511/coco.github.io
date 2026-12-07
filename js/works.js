@@ -44,7 +44,7 @@ window.COCO_WORKS = [
     id: "student-ai-research",
     rank: "S",
     tags: ["insight"],
-    title: "大学生 AI 使用与支持需求研究",
+    title: "GYTC · 学生 AI 使用需求调研",
     subtitle: "结合两版问卷和学生访谈，找出常见任务中值得优先解决的卡点",
     takeaway: "整理两版问卷与访谈记录，沿着使用场景、人机分工、核验和返工梳理共同发现，并提出可用真实作业验证的课程支持方案。",
     period: "2026.11 — 2026.12",
@@ -187,6 +187,7 @@ window.COCO_WORKS = [
   },
   {
     id: "sop",
+    hidden: true,
     rank: "RR",
     tags: ["campaign", "content", "delivery"],
     title: "高校 AI 实训营运营 SOP 改进",
@@ -204,6 +205,7 @@ window.COCO_WORKS = [
   },
   {
     id: "persona",
+    hidden: true,
     rank: "RR",
     tags: ["insight"],
     kicker: "USER RESEARCH",
@@ -229,6 +231,7 @@ window.COCO_WORKS = [
   },
   {
     id: "skill",
+    hidden: true,
     rank: "S",
     tags: ["ai", "campaign"],
     kicker: "AI WORKFLOW",
@@ -302,6 +305,7 @@ window.COCO_WORKS = [
   },
   {
     id: "growth",
+    hidden: true,
     rank: "RR",
     confirmed: true, // 交接记录已确认本人参与
     tags: ["campaign", "insight"],
