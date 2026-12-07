@@ -570,6 +570,23 @@ body.portfolio-page #works[data-layout="gallery"] .work {
   object-fit: cover;
   pointer-events: none;
 }
+.gallery-work:is([data-cover="commute"], [data-cover="civilizations"]) .pack-wrapper {
+  background: linear-gradient(145deg, #172c46, #122535 65%, #31445a);
+}
+.gallery-work:is([data-cover="commute"], [data-cover="civilizations"]) .pack-cover-image {
+  inset: 82px 0 auto;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #172335;
+  border-block: 1px solid #f2e4c25c;
+}
+.gallery-work[data-cover="commute"] .pack-wrapper {
+  background: linear-gradient(145deg, #432448, #231e39 65%, #61374e);
+}
+.gallery-work:is([data-cover="commute"], [data-cover="civilizations"]) .pack-title-block::before {
+  background: linear-gradient(180deg, transparent 55%, #102333a3 77%, #102333e6);
+}
 .gallery-work .pack-wrapper::after {
   z-index: 4;
   height: 14px;
